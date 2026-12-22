@@ -1,5 +1,7 @@
 # Dockerfile for production deployment
 FROM node:24-alpine AS base
+# Pull in Alpine security fixes that the base image does not ship yet
+RUN apk upgrade --no-cache
 
 # Install dependencies only when needed
 FROM base AS deps
